@@ -1,0 +1,41 @@
+[project]
+name = "movie-recommender"
+version = "1.0.0"
+description = "Popularity, neighbourhood, EASE and ALS recommenders and a two stage reranker on MovieLens, scored on a global time split that never trains on the future."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Sharleen Mwikali Muoki" }]
+dependencies = [
+    "ipykernel>=6.29",
+    "matplotlib>=3.9",
+    "nbclient>=0.10",
+    "nbformat>=5.10",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "scipy>=1.13",
+    "seaborn>=0.13",
+    "threadpoolctl>=3.5",
+]
+
+[tool.uv]
+package = false
+dev-dependencies = [
+    "pre-commit>=3.7",
+    "ruff>=0.5",
+]
+exclude-newer = "2024-06-28T00:00:00Z"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "S"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+no-sections = true
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/**" = ["S101"]
